@@ -1,0 +1,6 @@
+{
+  // Cloudflare serves the site/ folder as static files. No build step.
+  "name": "kolamo-site",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./site" }
+}

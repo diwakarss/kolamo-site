@@ -25,7 +25,7 @@ node site-src/build.cjs
 
 ## Hosting
 
-Cloudflare Pages: no build command, output folder `site`.
+Cloudflare Workers static assets, set up in `wrangler.jsonc`: no build command, deploy command `npx wrangler deploy`. Every push to `main` goes live.
 
 ## Licence
 
