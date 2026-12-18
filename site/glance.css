@@ -1,0 +1,112 @@
+/* "I want to learn something…": the first screen, then a taste of four packs. Tokens, .btn, .win, .bar, .tabs, .foot come from style.css. */
+.any { position: relative; min-height: calc(100svh - 60px); display: flex; flex-direction: column; justify-content: center; padding: clamp(4px, 1.4vh, 18px) 0 clamp(20px, 3.4vh, 36px); text-align: center; overflow: hidden; }
+
+/* the topics: lanes that drift and run off both edges, so there is no countable set */
+.drift { overflow: hidden; padding: 6px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.lane { display: flex; width: max-content; }
+.js .lane { animation: drift var(--dur, 140s) linear infinite; animation-delay: var(--off, 0s); }
+.js .lane.back { animation-direction: reverse; }
+.any.still .lane { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.tp { --tc: var(--tc-d); flex: none; width: var(--tw); height: var(--th); margin-right: var(--tg); display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; padding: 10px 6px 9px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); transition: border-color .3s, box-shadow .3s; }
+.ic { --tc: var(--tc-d); }
+@media (prefers-color-scheme: light) { .tp, .ic { --tc: var(--tc-l); } }
+.tp svg { width: var(--ti); height: var(--ti); }
+.ic svg { fill: none; stroke: var(--text-2); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.tp b { font-weight: 500; font-size: 12.5px; color: var(--muted); white-space: nowrap; line-height: 1.2; }
+.tp.on { border-color: var(--tc); box-shadow: 0 0 0 2px var(--tc); }
+.tp.on b { color: var(--text); }
+.ic .thin { stroke-width: 1.5; }
+.ic .a { fill: var(--tc); stroke: none; }
+.ic .a2 { fill: var(--line); stroke: none; }
+.ic .a3 { fill: var(--chalk); stroke: none; }
+.ic .as { stroke: var(--tc); stroke-width: 3; }
+.ic .f { fill: var(--text-2); stroke: none; }
+.ic .cut { stroke: var(--bg); stroke-width: 3; opacity: .8; }
+.ic .t { fill: var(--text-2); stroke: none; font: 650 10.5px var(--font); text-anchor: middle; }
+.ic .t.s { font-size: 7px; fill: var(--tc); text-anchor: start; }
+.ic .t.b { font-size: 24px; }
+.any { --tw: 118px; --th: 104px; --ti: 54px; --tg: 14px; }
+
+/* the sentence with the blank: the loudest thing on the screen */
+.ask { position: relative; z-index: 1; margin: clamp(20px, 3.4vh, 36px) 0; font-size: clamp(38px, 5.2vw, 76px); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; min-height: 0; padding: 0 var(--pad); }
+.ask-row { display: flex; flex-direction: column; align-items: center; gap: .14em; }
+.blank { display: inline-flex; align-items: center; line-height: 1; min-width: 6.4em; height: 1.3em; padding: 0 .24em .15em; border: max(3px, .04em) solid var(--line); border-radius: .2em; background: var(--surface); text-align: left; box-shadow: 0 .14em .5em rgba(0, 0, 0, .18); }
+.typed { white-space: pre; }
+.ph { color: var(--chalk); font-weight: 500; opacity: .75; }
+.typed:not(:empty) ~ .ph { display: none; }
+.caret { display: inline-block; width: max(3px, .045em); height: .82em; margin: 0 .04em; background: var(--line); border-radius: 2px; flex: none; }
+.js .caret { animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.drift + .drift { margin-top: 2px; }
+
+/* one button, small print */
+.go { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: clamp(22px, 4vh, 40px); padding: 0 var(--pad); }
+.go p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 46ch; }
+
+/* below the first screen: a taste of what a pack looks like */
+.taste { max-width: 1280px; margin: 0 auto; padding: clamp(72px, 11vh, 128px) var(--pad) 0; }
+.taste h2 { margin: 0; font-size: clamp(30px, 3.3vw, 50px); font-weight: 650; line-height: 1.1; letter-spacing: -.024em; }
+.taste .lead { margin: 16px 0 0; font-size: clamp(16.5px, 1.2vw, 18.5px); line-height: 1.58; color: var(--text-2); max-width: 52ch; }
+.packs { list-style: none; margin: clamp(28px, 4vh, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); }
+.footwrap { max-width: 1280px; margin: clamp(80px, 12vh, 140px) auto 0; padding: 0 var(--pad); }
+.pk { --pc: var(--pc-d); min-width: 0; }
+@media (prefers-color-scheme: light) { .pk { --pc: var(--pc-l); } }
+.pk-btn { width: 100%; display: grid; gap: 4px; padding: 12px 12px 14px; text-align: left; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.pk-btn:hover { border-color: var(--pc); transform: translateY(-3px); }
+.pk.on .pk-btn { border-color: var(--pc); box-shadow: 0 0 0 2px var(--pc), var(--shadow); }
+.pk-art { display: block; aspect-ratio: 200 / 120; margin-bottom: 8px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+.pk-art svg { display: block; width: 100%; height: 100%; padding: 8px; }
+.pk-name { font-size: clamp(16px, 1.3vw, 19px); font-weight: 650; padding: 0 4px; line-height: 1.25; }
+.pk-meta { font-size: 13px; color: var(--muted); padding: 0 4px; line-height: 1.3; }
+
+/* the tool drawings, each in its pack's colour */
+.pc { fill: var(--pc); }
+.g-neck { fill: var(--surface-2); }
+.g-nut { fill: var(--text-2); }
+.g-fret { stroke: var(--chalk); stroke-width: 2.4; opacity: .8; }
+.g-inlay { fill: var(--border-strong); }
+.g-str { stroke: var(--text-2); stroke-width: 1.6; }
+.g-open { fill: none; stroke: var(--muted); stroke-width: 1.8; }
+.s-loaf { fill: var(--pc); }
+.s-score { fill: none; stroke: var(--bg); stroke-width: 5; stroke-linecap: round; opacity: .75; }
+.s-time { stroke: var(--chalk); stroke-width: 2; }
+.s-todo { fill: var(--bg); stroke: var(--chalk); stroke-width: 2; }
+.k-dots circle { fill: var(--chalk); }
+.k-line { fill: none; stroke: var(--text-2); stroke-width: .1; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.k-done { fill: none; stroke: var(--pc); stroke-width: .16; stroke-linecap: round; stroke-linejoin: round; }
+.q-kw { fill: var(--pc); font: 700 15px ui-monospace, Consolas, 'Cascadia Mono', monospace; }
+.q-tx { fill: var(--text-2); font: 500 15px ui-monospace, Consolas, 'Cascadia Mono', monospace; }
+.q-head { fill: var(--pc); opacity: .4; }
+.q-grid { stroke: var(--border-strong); stroke-width: 1.2; fill: none; }
+.q-cell { fill: var(--chalk); opacity: .6; }
+
+
+/* the demo window a pack opens */
+.demo { padding: 0; border: 0; background: none; width: min(980px, 94vw); max-width: none; color: var(--text); overflow: visible; }
+.demo::backdrop { background: rgba(8, 12, 14, .62); }
+.demo .win { height: clamp(420px, 72vh, 660px); }
+.demo-x { flex: none; background: none; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text-2); font-size: 13.5px; height: 34px; padding: 0 12px; margin-left: 6px; }
+.demo-x:hover { color: var(--text); border-color: var(--chalk); }
+
+@media (max-width: 899px) {
+  .packs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .any { --tw: 96px; --th: 90px; --ti: 44px; --tg: 10px; }
+  .tp { padding: 8px 4px 7px; border-radius: 12px; }
+  .tp b { font-size: 11.5px; }
+  .ask { font-size: clamp(32px, 10.4vw, 44px); line-height: 1.12; margin: 22px 0; padding: 0 20px; }
+  .packs { gap: 12px; }
+  .pk-btn { padding: 8px 8px 10px; border-radius: 12px; gap: 2px; }
+  .pk-art { margin-bottom: 6px; }
+  .pk-art svg { padding: 5px; }
+  .pk-name { font-size: 15.5px; }
+  .pk-meta { font-size: 12px; }
+  .go p { font-size: 13px; }
+  .go .btn { padding: 14px 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .caret, .js .lane { animation: none; }
+  .pk-btn, .tp { transition: none; }
+}

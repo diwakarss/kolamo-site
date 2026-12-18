@@ -1,0 +1,138 @@
+/* Chapters 2 and 3 ("Each interest becomes a pack", "Works with the AI you have") and the pinned stage that
+   holds them with the first screen. Without .pinning (no script, reduced motion, short window) they stack. */
+.tp.gone { visibility: hidden; }
+.fly { display: none; }
+
+/* ---- the chapters as ordinary sections ---- */
+.ch { max-width: 1400px; margin: 0 auto; padding: clamp(80px, 12vh, 136px) var(--pad) 0; display: grid; grid-template-columns: minmax(260px, 400px) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 96px); align-items: center; }
+.ch h2 { margin: 0; font-size: clamp(32px, 3.6vw, 56px); font-weight: 650; line-height: 1.06; letter-spacing: -.026em; text-wrap: balance; }
+.ch .lead { margin: 18px 0 0; max-width: 40ch; }
+.ch-vis { position: relative; min-width: 0; }
+
+/* the pack window */
+.pw { --tc: var(--tc-d, var(--line)); display: flex; flex-direction: column; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg); box-shadow: var(--shadow); overflow: hidden; container-type: inline-size; }
+@media (prefers-color-scheme: light) { .pw { --tc: var(--tc-l, var(--line)); } }
+.pw-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.pw-ic { flex: none; width: 46px; height: 46px; display: grid; place-items: center; }
+.pw-ic svg { width: 46px; height: 46px; }
+.pw-tt { display: grid; gap: 1px; min-width: 0; }
+.pw-tt b { font-size: 20px; font-weight: 650; letter-spacing: -.01em; line-height: 1.2; }
+.pw-tt small { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pw-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px 18px; padding: 16px 18px 18px; }
+.pw-part h3 { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: .01em; }
+.pw-les { grid-row: 1 / 3; }
+.pw-les ol { list-style: none; margin: 0; padding: 0; }
+.pw-mod { font-size: 12.5px; color: var(--muted); padding: 9px 0 3px; }
+.pw-mod:first-child { padding-top: 0; }
+.pw-l { position: relative; padding: 4px 0 4px 18px; font-size: 14.5px; line-height: 1.3; color: var(--text-2); }
+.pw-l i { position: absolute; left: 3px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; border: 1.5px solid var(--tc); }
+.pw-prac, .pw-tool { padding: 12px 14px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); min-width: 0; }
+.pw-q { margin: 0; font-size: 14.5px; line-height: 1.4; }
+.pw-a { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.pw-a span { padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 7px; background: var(--bg); font-size: 14px; }
+.pw-ok { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 650; color: var(--tc); transform-origin: 0 50%; }
+.pw-ok svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pw-tool { display: flex; flex-direction: column; min-height: 0; }
+.pw-art { display: block; width: 100%; flex: 1; min-height: 0; max-height: 240px; overflow: visible; }
+
+/* the tool drawings */
+.pw-art .l { fill: none; stroke: var(--text-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pw-art .thin { stroke-width: 1.2; }
+.pw-art .a { fill: var(--tc); stroke: none; }
+.pw-art .as { fill: none; stroke: var(--tc); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pw-art .arw { stroke-width: 3.4; }
+.pw-art .arw-h { fill: none; stroke-width: 3.4; }
+.pw-art .l.arw, .pw-art .l.arw-h { stroke: var(--text); }
+.pw-art .dash { stroke-dasharray: 4 5; stroke-width: 2; }
+.pw-art .m { fill: var(--chalk); }
+.pw-art .m circle { fill: var(--text-2); }
+.pw-art .k { font: 500 12px ui-monospace, Consolas, 'Cascadia Mono', monospace; fill: var(--text-2); white-space: pre; }
+.pw-art .k.b { font-weight: 700; font-size: 14px; fill: var(--text); }
+.pw-art .m-t { fill: var(--muted); }
+.pw-art .kw { fill: var(--tc); }
+.pw-art .k.on { fill: var(--bg); font-weight: 700; }
+.pw-art .t { font: 700 30px var(--font); fill: var(--text); text-anchor: middle; }
+.pw-art .sq-l { fill: var(--surface-2); }
+.pw-art .sq-d rect { fill: var(--border-strong); }
+.pw-art .wk { fill: #eceee9; stroke: #7d898c; stroke-width: 1; }
+.pw-art .bk { fill: #1f2629; }
+.pw-art .box { stroke-width: 2; }
+.pw-art .ring { stroke-linecap: round; }
+
+/* who writes it */
+.eng { padding: 18px 18px 16px; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); max-width: 460px; }
+.eng h3 { margin: 0 0 12px; font-size: 15px; font-weight: 650; }
+.eng-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.eng-c { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); transition: border-color .25s; }
+.eng-c span { display: grid; min-width: 0; }
+.eng-c b { font-size: 15.5px; font-weight: 650; line-height: 1.3; }
+.eng-c small { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.eng-r { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--chalk); position: relative; transition: border-color .25s; }
+.eng-c.is-on { border-color: var(--line); }
+.eng-c.is-on .eng-r { border-color: var(--line); }
+.eng-c.is-on .eng-r::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--line); }
+.eng-c.is-soon { border-style: dashed; }
+.eng-c.is-soon b, .eng-c.is-soon small, .eng-c.is-soon .eng-r { opacity: .6; }
+.eng-c em { margin-left: auto; flex: none; font-style: normal; font-size: 12px; font-weight: 650; line-height: 1; padding: 5px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--line); white-space: nowrap; }
+.eng-foot { display: flex; align-items: center; gap: 8px; margin: 12px 2px 0; font-size: 13px; color: var(--muted); }
+.eng-foot svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+
+/* stacked: chapter 3's card sits in the column the window had */
+.ch3 .ch-vis { display: flex; justify-content: flex-start; }
+
+/* ---- pinned: one sticky frame, the three layers on top of each other ---- */
+.pinning .flow { height: 330svh; }
+.pinning .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.pinning .any { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; min-height: 0; }
+.pinning .ch { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; padding-top: 0; padding-bottom: clamp(24px, 5vh, 56px); pointer-events: none; }
+.pinning .ch2 .ch-vis, .pinning .ch3 .ch-vis { height: min(560px, calc(100svh - 60px - clamp(48px, 10vh, 112px))); }
+.pinning .pw { height: 100%; }
+.pinning .ch3 .ch-vis { display: block; }
+.pinning .ch3 .eng { position: absolute; right: clamp(-28px, -2vw, 0px); bottom: -14px; width: min(440px, 76%); }
+.pinning .ch-text, .pinning .pw, .pinning .eng { opacity: 0; }
+.pinning .fly { display: block; position: absolute; inset: 0; pointer-events: none; visibility: hidden; z-index: 5; }
+.fly-box { position: absolute; border: 1px solid var(--border-strong); background: var(--surface); box-shadow: var(--shadow); }
+.fly-ic { position: absolute; }
+.fly-ic svg { display: block; width: 100%; height: 100%; }
+.fly-name { position: absolute; font-weight: 500; font-size: 12.5px; color: var(--text); white-space: nowrap; line-height: 1.2; }
+
+/* ---- narrow: words above, the window below ---- */
+@media (max-width: 899px) {
+  .ch { grid-template-columns: minmax(0, 1fr); row-gap: 24px; align-items: start; }
+  .ch .lead { max-width: 52ch; }
+  .pinning .ch { grid-template-rows: auto minmax(0, 1fr); row-gap: 16px; align-content: start; padding-top: 6px; padding-bottom: 16px; }
+  .pinning .ch2 .ch-vis, .pinning .ch3 .ch-vis { height: 100%; min-height: 0; }
+  .pinning .pw { height: auto; max-height: 100%; }
+  .pinning .ch3 .eng { left: 0; right: 0; bottom: 0; width: auto; max-width: none; }
+  .pw-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+  .pw-les { grid-row: auto; }
+  .pw-les [data-m='2'] { display: none; }
+  .pw-art { max-height: 150px; }
+}
+@media (max-width: 639px) {
+  .ch h2 { font-size: clamp(28px, 8.4vw, 36px); }
+  .ch .lead { font-size: 15.5px; line-height: 1.5; margin-top: 10px; }
+  .pinning .ch { padding-left: 16px; padding-right: 16px; }
+  .pw .bar { display: none; }
+  .pw-head { padding: 10px 14px; gap: 10px; }
+  .pw-ic, .pw-ic svg { width: 36px; height: 36px; }
+  .pw-tt b { font-size: 17px; }
+  .pw-tt small { font-size: 12px; }
+  .pw-body { padding: 12px 14px 14px; gap: 10px; }
+  .pw-l { font-size: 14px; padding: 2px 0 2px 18px; }
+  .pw-mod { padding: 6px 0 2px; font-size: 12px; }
+  .pw-prac, .pw-tool { padding: 10px 12px 12px; }
+  .pw-q { font-size: 14px; }
+  .pw-a { margin-top: 8px; }
+  .pw-a span { padding: 4px 9px; font-size: 13.5px; }
+  .pw-art { max-height: 118px; }
+  .eng { padding: 14px 14px 12px; }
+  .eng-c { padding: 9px 12px; gap: 10px; }
+  .eng-c b { font-size: 15px; }
+  .eng-c small { font-size: 12.5px; }
+}
+
+/* ---- below the stage ---- */
+.taste, .page { max-width: 1360px; }
+.page { --gi: 0px; }
+.kl { fill: none; stroke: var(--line); stroke-width: .07; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; visibility: hidden; }
