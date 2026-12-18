@@ -1,0 +1,73 @@
+.s-remember { container-type: inline-size; position: relative; }
+.s-remember-stage { position: relative; height: 400px; overflow: hidden; }
+.s-remember-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.s-remember-day { fill: var(--chalk); opacity: .5; }
+.s-remember-tick { fill: var(--chalk); }
+.s-remember-ret { fill: var(--text); transition: r .25s; }
+.s-remember-ret.is-miss { fill: var(--pack, var(--line)); }
+.s-remember-ret.is-sel { r: 4.6; }
+.s-remember-nx { fill: var(--bg); stroke: var(--text-2); stroke-width: 1.5; }
+.s-remember-ln { fill: none; stroke: var(--line); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.s-remember-cut { fill: none; stroke: #000; stroke-width: 9; stroke-linecap: butt; }
+.s-remember-ptr { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 2 3; }
+
+.s-remember-labs { position: absolute; inset: 0; pointer-events: none; }
+.s-remember-lab { position: absolute; font-size: 13px; line-height: 16px; white-space: nowrap; color: var(--muted); }
+.s-remember-gap { color: var(--text-2); }
+.s-remember-gap, .s-remember-miss { opacity: 0; transition: opacity .35s; }
+.s-remember-gap.is-on, .s-remember-miss.is-on { opacity: 1; }
+.s-remember-labs.is-moving .s-remember-gap, .s-remember-labs.is-moving .s-remember-miss { opacity: 0; transition: none; }
+.s-remember-miss { color: var(--pack, var(--text-2)); font-weight: 600; }
+
+.s-remember-hits { position: absolute; inset: 0; pointer-events: none; }
+.s-remember-hit { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: auto; }
+.s-remember-hit:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.s-remember-hit:focus-visible { outline: 2px solid var(--text); outline-offset: -8px; border-radius: 50%; }
+
+.s-remember-card {
+  position: absolute; left: 0; top: 0; width: 344px; height: 230px; padding: 6px 8px 14px 18px;
+  border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface);
+  display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.3, .7, .2, 1);
+}
+.s-remember-head { display: flex; align-items: flex-start; min-height: 40px; }
+.s-remember-when { margin-right: auto; flex: 1 1 0; min-width: 0; font-size: 13px; line-height: 1.3; padding-top: 11px; color: var(--muted); }
+.s-remember-nav { flex: none; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); }
+.s-remember-nav:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+.s-remember-nav:disabled { opacity: .35; cursor: default; }
+.s-remember-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.s-remember-q { margin: 0 10px 0 0; font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--text); }
+.s-remember-a { margin: 6px 10px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--text-2); }
+.s-remember-a span { color: var(--muted); margin-right: 4px; }
+.s-remember-a.is-miss { text-decoration: line-through; text-decoration-color: var(--pack, var(--muted)); text-decoration-thickness: 1.5px; }
+.s-remember-a.is-miss span { text-decoration: none; display: inline-block; }
+.s-remember-seg { display: flex; align-self: flex-start; margin-top: auto; padding: 3px; gap: 2px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); }
+.s-remember-seg button { min-height: 38px; min-width: 40px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: var(--muted); font-size: 13.5px; }
+.s-remember-seg button:hover { color: var(--text); }
+.s-remember-seg [aria-checked='true'] { background: var(--surface-2); color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--pack, var(--line)); }
+.s-remember-seg button:focus-visible { outline-offset: -2px; }
+.s-remember-due { margin: 8px 0 0; font-size: 13.5px; color: var(--text-2); }
+
+.s-remember-note { margin: 18px 0 0; max-width: 62ch; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+@container (max-width: 699.98px) {
+  .s-remember-stage { height: 760px; }
+  .s-remember-card { width: calc(100% - 128px); height: 300px; padding: 4px 4px 12px 14px; }
+  .s-remember-q { font-size: 15.5px; }
+  .s-remember-a { font-size: 14px; }
+  .s-remember-seg button { padding: 0 2px; flex: 1 1 0; min-width: 0; }
+  .s-remember-seg { align-self: stretch; }
+  .s-remember-due { min-height: 2.6em; line-height: 1.3; }
+  .s-remember-head { height: 50px; flex: none; }
+}
+@container (max-width: 419.98px) {
+  .s-remember-card { height: 336px; }
+  .s-remember-seg { display: grid; grid-template-columns: 1fr 1fr; }
+  .s-remember-q { font-size: 15px; }
+  .s-remember-due { min-height: 3.9em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-remember-card, .s-remember-ret, .s-remember-gap, .s-remember-miss { transition: none; }
+}
+/* the narrowest phones: room for the longest date line, so nothing in the card moves as the dates change */
+@container (max-width: 299.98px) { .s-remember-card { width: calc(100% - 104px); height: 430px; } .s-remember-due { min-height: 5.2em; } }
